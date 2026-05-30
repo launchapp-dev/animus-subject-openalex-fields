@@ -1,0 +1,59 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-openalex-fields"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "OpenAlex fields subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-openalex-fields"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "openalex.field/list",
+  "openalex.field/get",
+  "openalex.field/schema",
+  "health/check",
+]
+subject_kinds = ["openalex.field"]
+
+[[env]]
+key = "OPENALEX_FIELD_SEARCH"
+description = "Optional OpenAlex field search query. Defaults to Medicine."
+required = false
+
+[[env]]
+key = "OPENALEX_API_URL"
+description = "Optional OpenAlex API base URL. Defaults to https://api.openalex.org."
+required = false
+
+[[env]]
+key = "OPENALEX_FIELD_FILTER"
+description = "Optional OpenAlex fields filter expression."
+required = false
+
+[[env]]
+key = "OPENALEX_FIELD_SORT"
+description = "Optional OpenAlex fields sort expression."
+required = false
+
+[[env]]
+key = "OPENALEX_FIELD_LOCAL_QUERY"
+description = "Optional local text query applied to fields after fetch."
+required = false
+
+[[env]]
+key = "OPENALEX_FIELD_LIMIT"
+description = "Optional maximum field count from 1 to 100. Defaults to 25."
+required = false
+
+[[env]]
+key = "OPENALEX_MAILTO"
+description = "Optional contact email sent to OpenAlex polite pool."
+required = false
